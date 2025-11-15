@@ -1,6 +1,6 @@
 import { Controller, Post, Body, HttpCode } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { registerDto, verifyDto } from './dto/create-auth.dto';
+import { loginDto, registerDto, verifyDto } from './dto/create-auth.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -16,5 +16,11 @@ export class AuthController {
   @Post("verify")
   verifyDto(@Body() verifyDto: verifyDto) {
     return this.authService.verify(verifyDto);
+  }
+
+  @HttpCode(200)
+  @Post("verify")
+  login(@Body() loginDto: loginDto) {
+    return this.authService.login(loginDto);
   }
 }

@@ -1,7 +1,8 @@
-import { Column, Model, Table, DataType,} from "sequelize-typescript";
+import { Column, Model, Table, DataType } from "sequelize-typescript";
+import { Role } from "src/shared/constants/role.enum";
 
 @Table({ tableName: "auth" })
-export class Auth extends Model{
+export class Auth extends Model<Auth, Partial<Auth>> {
 
     @Column({
         type: DataType.STRING,
@@ -21,6 +22,13 @@ export class Auth extends Model{
         allowNull: false
     })
     password: string;
+
+    @Column({
+        type: DataType.ENUM(...Object.keys(Role)),
+        allowNull: false,
+        defaultValue: Role.User
+    })
+    role: Role;
 
     @Column({
         type: DataType.BOOLEAN,

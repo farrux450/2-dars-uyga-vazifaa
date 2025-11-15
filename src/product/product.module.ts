@@ -7,6 +7,6 @@ import { Product } from './entities/product.entity';
 @Module({
   imports: [SequelizeModule.forFeature([Product])],
   controllers: [ProductController],
-  providers: [ProductService],
+  providers: [ProductService]
 })
 export class ProductModule {}
